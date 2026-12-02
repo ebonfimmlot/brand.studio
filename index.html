@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Brand Studio — Laboratório visual</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&family=Sora:wght@100..800&family=Space+Grotesk:wght@300..700&family=Unbounded:wght@200..900&family=Archivo+Black&family=Manrope:wght@200..800&family=Outfit:wght@100..900&family=Urbanist:wght@100..900&family=DM+Sans:wght@100..1000&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box}
+    :root{--ui-bg:#241C23;--ui-panel:#531D34;--ui-panel-alt:#3A1A2D;--ui-border:#7E566A;--ui-text:#F8F3F3;--ui-muted:#D7BEC5;--ui-accent:#D64D5E;--ui-accent-2:#DAA76C;--ui-soft:#F8F3F3;}body{margin:0;background:var(--ui-bg);color:var(--ui-text);font:14px 'DM Sans',Arial,sans-serif}
+    button,input,select,textarea{font:inherit}
+    button,select,input{border:1px solid var(--ui-border);background:var(--ui-panel-alt);color:inherit;border-radius:8px;padding:9px}
+    button{cursor:pointer}
+    button:hover{border-color:var(--ui-accent-2)}
+    button.primary{background:var(--ui-accent);color:var(--ui-soft);border:0;font-weight:700}
+    header{display:flex;align-items:center;justify-content:space-between;padding:19px 25px;border-bottom:1px solid var(--ui-border);gap:12px;flex-wrap:wrap;background:linear-gradient(180deg,#5A223C 0%, #4A1E35 100%)}
+    header strong{font:800 24px Syne,sans-serif}
+    small,.muted{color:var(--ui-muted)}
+    header .actions,.actions{display:flex;gap:7px;flex-wrap:wrap}
+    main{display:grid;grid-template-columns:330px minmax(0,1fr);min-height:90vh}
+    aside{padding:15px;border-right:1px solid var(--ui-border);max-height:calc(100vh - 82px);overflow:auto;background:#311623}
+    details{border-bottom:1px solid rgba(248,243,243,.12);padding:12px 0}
+    summary{cursor:pointer;font-weight:700;margin-bottom:12px}
+    label{display:block;margin:9px 0 4px;font-size:12px;color:#E7D5DA}
+    input:not([type=color]),select{width:100%}
+    input[type=range]{padding:0;accent-color:var(--ui-accent)}
+    input[type=color]{width:100%;height:38px;padding:3px}
+    .twocol{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .threecol{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .workspace{padding:24px;min-width:0}
+    .tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px}
+    .tabs button.active{background:var(--ui-soft);color:#531D34}
+    .canvas{border-radius:12px;overflow:hidden;background:#f5f4f1;min-height:340px;display:grid;place-items:center}
+    .canvas svg,.proposal svg,.asset svg{width:100%;height:auto;display:block}
+    .sectionTitle{font:700 20px Syne,sans-serif;margin:22px 0 12px}
+    .swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+    .swatch{border:1px solid #414248;border-radius:8px;overflow:hidden}
+    .swatch div{height:76px}
+    .swatch span{display:block;padding:9px;font-size:12px}
+    .previewgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .mock{border-radius:12px;overflow:hidden;padding:24px;min-height:250px}
+    .mock h2{font-size:36px;line-height:1.05;margin:36px 0 12px}
+    .mock button{border:0}
+    .mock nav{display:flex;justify-content:space-between;gap:8px}
+    .mock p{max-width:360px}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .proposal,.asset{border:1px solid var(--ui-border);border-radius:10px;overflow:hidden;background:#311623}
+    .proposal .actions,.asset .meta{padding:10px}
+    .guide{background:white;color:#202124;padding:30px;border-radius:10px}
+    .guide .swatches{color:#222}
+    .guide h1{font-size:36px}.guide svg{max-width:100%;height:auto}.guide .asset{background:#fff;color:#222}.guide .asset small{color:#555}.asset svg{max-height:300px;background:#25262c;object-fit:contain}
+    .hide{display:none!important}
+    #notice{min-height:18px;font-size:12px;color:var(--ui-accent-2);margin-top:8px}
+    .stack{display:grid;gap:12px}
+    .assetTitle{font:700 16px Syne,sans-serif}
+    .pill{display:inline-block;background:var(--ui-panel-alt);border:1px solid var(--ui-border);border-radius:999px;padding:4px 10px;font-size:12px}
+    .asset .meta small{display:block;margin-top:3px}
+    .symbolGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    .patternGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .symbolCard,.patternCard{border:1px solid var(--ui-border);background:var(--ui-panel-alt);color:inherit;border-radius:10px;padding:8px;cursor:pointer;transition:.15s ease all;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:104px;text-align:center}
+    .patternCard{min-height:86px}
+    .symbolCard:hover,.patternCard:hover{border-color:var(--ui-accent-2);transform:translateY(-1px)}
+    .symbolCard.active,.patternCard.active{border-color:var(--ui-accent);box-shadow:0 0 0 1px var(--ui-accent) inset;background:#5c2238}
+    .symbolCard svg,.patternCard svg{width:100%;height:54px;display:block}
+    .symbolCard span,.patternCard span{font-size:12px;line-height:1.2}
+    @media(max-width:900px){main{grid-template-columns:1fr}aside{max-height:none;border-right:0}.workspace{padding:12px}.previewgrid{grid-template-columns:1fr}}
+    @media print{header,aside,.tabs,#notice,.noprint{display:none!important}main{display:block}.workspace{padding:0}body{background:white}.guide{display:block!important;padding:0}.view:not(#guide){display:none!important}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <strong>brand<span style="color:#c8f28f">.</span>studio</strong><br>
+      <small>LABORATÓRIO DE IDENTIDADE / 06</small>
+    </div>
+    <div class="actions">
+      <button id="new">Novo projeto</button>
+      <button id="save" class="primary">Salvar projeto</button>
+      <button id="import">Importar JSON</button>
+      <input id="file" type="file" accept=".json" hidden>
+    </div>
+  </header>
+
+  <main>
+    <aside>
+      <label>Projeto salvo</label>
+      <select id="projects"></select>
+      <button id="delete" style="margin-top:8px">Excluir projeto selecionado</button>
+      <div id="controls"></div>
+    </aside>
+
+    <section class="workspace">
+      <div class="tabs" id="tabs">
+        <button data-tab="logo" class="active">01 / Marca</button>
+        <button data-tab="assets">02 / Formatos</button>
+        <button data-tab="ui">03 / Interfaces</button>
+        <button data-tab="compare">04 / Comparar</button>
+        <button data-tab="guide">05 / Guia visual</button>
+      </div>
+
+      <div id="logo" class="view">
+        <div class="canvas" id="art"></div>
+        <div class="actions" style="margin-top:12px">
+          <button id="png">PNG</button>
+          <button id="svg">SVG</button>
+          <button id="json">JSON</button>
+          <button id="snapshot" class="primary">Guardar proposta</button>
+        </div>
+        <div class="sectionTitle">Sistema cromático</div>
+        <div id="palette" class="swatches"></div>
+        <div id="fontstatus" class="muted" style="margin-top:12px"></div>
+      </div>
+
+      <div id="assets" class="view hide">
+        <div class="sectionTitle">Formatos da marca</div>
+        <div id="assetPreviews" class="cards"></div>
+      </div>
+
+      <div id="ui" class="view hide">
+        <div class="previewgrid" id="mockups"></div>
+      </div>
+
+      <div id="compare" class="view hide">
+        <div class="actions noprint"><button id="snapshot2" class="primary">Guardar proposta atual</button></div>
+        <div id="proposals" class="cards" style="margin-top:15px"></div>
+      </div>
+
+      <div id="guide" class="view hide">
+        <div class="actions noprint" style="margin-bottom:12px"><button id="pdf" class="primary">Imprimir / salvar PDF</button></div>
+        <article class="guide" id="guidecontent"></article>
+      </div>
+
+      <div id="notice" role="status"></div>
+    </section>
+  </main>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const fonts = ['Syne','Sora','Space Grotesk','Unbounded','Archivo Black','Manrope','Outfit','Urbanist','DM Sans','IBM Plex Mono'];
+    const presetPalettes = {
+      'Analog Ink':['#421E30','#293D63','#DF5236','#C6A261','#F5F4F1','#242122'],
+      'Ink Blue':['#293D63','#17243C','#DF5236','#88A9D5','#F5F4F1','#242122'],
+      'Analog Future':['#342846','#344B72','#FF6547','#B8C77B','#F5F4F1','#202124'],
+      'Acid Archive':['#242122','#484B39','#C8F28F','#DBA247','#F4F4EE','#242122'],
+      'Digital Moss':['#273B32','#526B53','#D3E47B','#B69B70','#F2F4ED','#202722'],
+      'Cherry Ink':['#531D34','#292D49','#D64D5E','#DAA76C','#F8F3F3','#241C23'],
+      'Monocromático':['#242122','#515158','#929299','#D4D4D8','#FFFFFF','#18181B']
+    };
+    const roles = ['Principal','Secundária','Destaque','Complementar','Fundo','Texto'];
+    const terminationOptions = ['Nenhuma','Ponto final (.)','Dois-pontos (:)','Barra (/)','Mais (+)','Asterisco (*)'];
+    const patternOptions = ['Nenhum','Arcos retro-modernistas','Linhas diagonais','Grid modernista','Retícula de pontos','Blocos modulares','Horizonte','Círculos concêntricos','Granulação','Listras verticais','Quadriculado','Matriz angular','Ritmo escalonado','Ondas modulares'];
+    const symbolOptions = ['Nenhum','New Era','Forward','Epoch','Horizon','Assembly','Origin','Archive','Portal','Prism','Foundation','Asterisco','Beacon','Axis','Frame','Círculo','Órbita','Estrela','Losango','Arco','Seta','Cruz','Quadrado'];
+    const alignOptions = ['left','center','right'];
+    const placementOptions = ['Esquerda','Acima','Direita'];
+    const featuredSymbols = ['Nenhum','New Era','Forward','Epoch','Horizon','Assembly','Origin','Archive','Portal','Prism','Foundation','Asterisco'];
+    const featuredPatterns = ['Nenhum','Arcos retro-modernistas','Linhas diagonais','Grid modernista','Retícula de pontos','Blocos modulares','Horizonte','Círculos concêntricos','Granulação','Listras verticais','Quadriculado','Matriz angular','Ritmo escalonado','Ondas modulares'];
+
+    const defaults = () => ({
+      id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
+      project: 'Limera',
+      primaryName: 'limera',
+      secondaryName: 'studio',
+      signature: 'ESTÚDIO DIGITAL',
+      slogan: 'Ideias que tomam forma.',
+      termination: 'Ponto final (.)',
+      font: 'Syne',
+      support: 'Sora',
+      weight: 800,
+      secondaryWeight: 700,
+      size: 112,
+      secondaryScale: 90,
+      width: 100,
+      tracking: -5,
+      align: 'center',
+      symbol: 'Nenhum',
+      customLogo: '',
+      customLogoName: '',
+      placement: 'Esquerda',
+      symbolSize: 62,
+      rotation: 0,
+      pattern: 'Nenhum',
+      opacity: 12,
+      scale: 100,
+      x: 0,
+      y: 0,
+      margin: 36,
+      safe: 8,
+      guides: 'Ocultar',
+      lockup: 'Horizontal',
+      radius: 20,
+      iconText: '',
+      iconMode: 'Monograma',
+      bg: 4,
+      fg: 0,
+      accent: 2,
+      secondaryColor: 0,
+      terminationColor: 2,
+      colors: [...presetPalettes['Analog Ink']],
+      proposals: []
+    });
+
+    let s = defaults();
+    let saved = {};
+
+
+    const esc = v => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const clone = o => JSON.parse(JSON.stringify(o));
+    const notify = t => { $('notice').textContent = t; };
+
+    const fields = [
+      ['Projeto e conteúdo',[
+        ['project','Nome do projeto','text'],
+        ['primaryName','Nome principal','text'],
+        ['secondaryName','Segundo nome','text'],
+        ['termination','Terminação',terminationOptions],
+        ['signature','Assinatura','text'],
+        ['slogan','Slogan','text']
+      ]],
+      ['Tipografia',[
+        ['font','Fonte principal',fonts],
+        ['support','Fonte de apoio',fonts],
+        ['weight','Peso nome principal',[100,200,300,400,500,600,700,800,900,1000]],
+        ['secondaryWeight','Peso segundo nome',[100,200,300,400,500,600,700,800,900,1000]],
+        ['size','Tamanho','range',24,180,1],
+        ['secondaryScale','Escala segundo nome (%)','range',55,120,1],
+        ['width','Largura visual (%)','range',55,150,1],
+        ['tracking','Espaçamento','range',-12,22,1]
+      ]],
+      ['Símbolos e composição',[
+        ['placement','Posição do símbolo',placementOptions],
+        ['symbolSize','Tamanho do símbolo','range',20,150,1],
+        ['rotation','Rotação','range',-180,180,1],
+        ['align','Alinhamento',alignOptions],
+        ['scale','Escala geral (%)','range',50,150,1],
+        ['x','Posição horizontal','range',-200,200,1],
+        ['y','Posição vertical','range',-130,130,1],
+        ['margin','Margem lateral','range',0,150,1],
+        ['safe','Área segura (%)','range',0,25,1],
+        ['guides','Guias visuais',['Ocultar','Mostrar']],
+        ['lockup','Lockup',['Horizontal','Vertical']],
+        ['radius','Cantos do favicon (%)','range',0,50,1],
+        ['iconText','Texto do ícone (opcional)','text'],
+        ['iconMode','Ícone compacto',['Monograma','Símbolo']]
+      ]],
+      ['Padrões e texturas',[
+        ['opacity','Intensidade (%)','range',0,60,1]
+      ]],
+      ['Cores da composição',[
+        ['bg','Fundo',roles],
+        ['fg','Nome principal',roles],
+        ['secondaryColor','Segundo nome',roles],
+        ['terminationColor','Terminação',roles],
+        ['accent','Símbolo e padrão',roles]
+      ]]
+    ];
+
+    function symbolLabel(name){ return name==='Nenhum' ? 'Sem símbolo' : name; }
+
+    function symbolPreview(name,color='currentColor'){
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 72" aria-hidden="true">${name==='Nenhum' ? `<path d="M32 36H64" stroke="${color}" stroke-width="4" stroke-linecap="round"/>` : `<g transform="translate(48 36) scale(0.78)" color="${color}" fill="${color}">${symbolMarkup({symbol:name,customLogo:s.customLogo})}</g>`}</svg>`;
+    }
+
+    function patternPreview(name,color='currentColor'){
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 54" aria-hidden="true"><rect width="96" height="54" fill="none"/>${name==='Nenhum' ? `<path d="M22 27H74" stroke="${color}" stroke-width="4" stroke-linecap="round" opacity=".5"/>` : `<g transform="translate(21 1) scale(1.7)" color="${color}">${patternMarkup(name)}</g>`}</svg>`;
+    }
+
+    function controls(){
+      let h = '';
+      for(const [title, fs] of fields){
+        h += `<details open><summary>${title}</summary>`;
+        if(title==='Símbolos e composição'){
+          h += `<div class="symbolGrid">${[...featuredSymbols,...symbolOptions.filter(n=>!featuredSymbols.includes(n)),...(s.customLogo?['Logo própria']:[])].map(name=>`<button type="button" class="symbolCard ${s.symbol===name?'active':''}" data-symbol="${esc(name)}">${symbolPreview(name,s.colors[s.accent])}<span>${esc(symbolLabel(name))}</span></button>`).join('')}</div>`;
+        }
+        if(title==='Símbolos e composição'){
+          h += `<div class="actions" style="margin-top:10px"><button type="button" id="addLogo" class="primary" style="width:100%">＋ Adicionar sua própria logo</button><input type="file" id="logoFile" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden style="display:none">${s.customLogo?`<small>${esc(s.customLogoName)}</small><button type="button" id="removeLogo">Remover logo importada</button>`:''}</div><small>PNG, JPG, WebP ou SVG · até 5 MB. As cores originais são preservadas.</small>`;
+        }
+        if(title==='Padrões e texturas'){
+          h += `<div class="patternGrid">${featuredPatterns.map(name=>`<button type="button" class="patternCard ${s.pattern===name?'active':''}" data-pattern="${esc(name)}">${patternPreview(name,s.colors[s.accent])}<span>${esc(name)}</span></button>`).join('')}</div>`;
+        }
+        for(const [k,l,t,min,max,step] of fs){
+          h += `<label for="f_${k}">${l}${t==='range' ? ` <span id="v_${k}">${s[k]}</span>` : ''}</label>`;
+          if(Array.isArray(t)){
+            h += `<select id="f_${k}">${t.map((v,i)=>{
+              const val = ['bg','fg','accent','secondaryColor','terminationColor'].includes(k) ? i : v;
+              return `<option value="${esc(val)}" ${String(val)===String(s[k])?'selected':''}>${esc(v)}</option>`;
+            }).join('')}</select>`;
+          }else{
+            h += `<input id="f_${k}" type="${t}" value="${esc(s[k])}" ${t==='range' ? `min="${min}" max="${max}" step="${step}"` : ''}>`;
+          }
+        }
+        if(title==='Símbolos e composição'){
+          h += `<small class="muted" style="display:block;margin-top:8px">A biblioteca visual substitui o dropdown de símbolo para evitar redundância.</small>`;
+        }
+        h += `</details>`;
+      }
+      h += '<details open><summary>Paletas cromáticas</summary>';
+      h += '<select id="preset"><option value="">Escolher preset</option>' + Object.keys(presetPalettes).map(p=>`<option>${p}</option>`).join('') + '</select>';
+      h += '<div class="twocol">' + s.colors.map((c,i)=>`
+        <div>
+          <label>${roles[i]}</label>
+          <input type="color" id="c${i}" value="${c}">
+          <input id="hex${i}" value="${c}" maxlength="7">
+        </div>
+      `).join('') + '</div></details>';
+      $('controls').innerHTML = h;
+
+      for(const [,fs] of fields){
+        for(const [k,,t] of fs){
+          $('f_'+k).oninput = e => {
+            s[k] = typeof s[k] === 'number' ? Number(e.target.value) : e.target.value;
+            if($('v_'+k)) $('v_'+k).textContent = s[k];
+            updateLibrary();
+            render();
+          };
+        }
+      }
+
+      $('addLogo').onclick=()=>$('logoFile').click();
+      $('logoFile').onchange=async e=>{
+        const file=e.target.files[0]; if(!file)return;
+        const target=s;
+        try{ const data=await readLogo(file); if(s!==target)return; s.customLogo=data; s.customLogoName=file.name; s.symbol='Logo própria'; s.iconMode='Símbolo'; controls(); render(); notify('Logo importada. Salve o projeto para manter o arquivo.'); }
+        catch(err){notify(err.message||'Não foi possível importar a logo.');} finally{e.target.value='';}
+      };
+      if($('removeLogo'))$('removeLogo').onclick=()=>{s.customLogo='';s.customLogoName='';if(s.symbol==='Logo própria')s.symbol='Nenhum';controls();render();notify('Logo removida.');};
+      document.querySelectorAll('[data-symbol]').forEach(btn=>btn.onclick=()=>{
+        s.symbol = btn.dataset.symbol;
+        controls();
+        render();
+      });
+      document.querySelectorAll('[data-pattern]').forEach(btn=>btn.onclick=()=>{
+        s.pattern = btn.dataset.pattern;
+        controls();
+        render();
+      });
+
+      $('preset').onchange = e => {
+        if(presetPalettes[e.target.value]){
+          s.colors = [...presetPalettes[e.target.value]];
+          controls();
+          render();
+        }
+      };
+
+      s.colors.forEach((c,i)=>{
+        $('c'+i).oninput = e => { s.colors[i] = e.target.value; $('hex'+i).value = e.target.value; updateLibrary(); render(); };
+        $('hex'+i).oninput = e => {
+          if(/^#[0-9a-f]{6}$/i.test(e.target.value)){
+            s.colors[i] = e.target.value;
+            $('c'+i).value = e.target.value;
+            updateLibrary();
+            render();
+          }
+        };
+      });
+    }
+
+    function roleColorFrom(project,index){ return project.colors[Number(index)] || project.colors[0]; }
+    function contrast(hex){
+      const a = hex.slice(1).match(/../g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045 ? v/12.92 : ((v+.055)/1.055)**2.4);
+      return a[0]*.2126 + a[1]*.7152 + a[2]*.0722 > .179 ? '#000000' : '#FFFFFF';
+    }
+    function termSymbol(t){
+      return {
+        'Nenhuma':'',
+        'Ponto final (.)':'.',
+        'Dois-pontos (:)':':',
+        'Barra (/)':'/',
+        'Mais (+)':'+',
+        'Asterisco (*)':'*'
+      }[t] || '';
+    }
+
+    function measureTextWidth(text,fontFamily,weight,size,tracking){
+      if(!text) return 0;
+      const ctx = document.createElement('canvas').getContext('2d');
+      ctx.font = `${weight} ${size}px "${fontFamily}"`;
+      return ctx.measureText(text).width + Math.max(0,text.length-1) * tracking;
+    }
+
+    function brandSegments(p){
+      const term = termSymbol(p.termination);
+      const secondarySize = p.size * (p.secondaryScale/100);
+      const mainWidth = measureTextWidth(p.primaryName, p.font, p.weight, p.size, p.tracking) / (p.width/100);
+      const termWidth = term ? measureTextWidth(term, p.font, p.weight, p.size, 0) / (p.width/100) : 0;
+      const secondaryWidth = p.secondaryName ? measureTextWidth(p.secondaryName, p.font, p.secondaryWeight, secondarySize, p.tracking) / (p.width/100) : 0;
+      const total = mainWidth + termWidth + secondaryWidth;
+      return { term, secondarySize, mainWidth, termWidth, secondaryWidth, total };
+    }
+
+    function updateLibrary(){
+      document.querySelectorAll('[data-symbol]').forEach(b=>{b.querySelector('svg').outerHTML=symbolPreview(b.dataset.symbol,s.colors[s.accent]);});
+      document.querySelectorAll('[data-pattern]').forEach(b=>{b.querySelector('svg').outerHTML=patternPreview(b.dataset.pattern,s.colors[s.accent]);});
+    }
+    function validLogo(data){return typeof data==='string' && data.length<=3000000 && /^data:image\/png;base64,[A-Za-z0-9+/]+={0,2}$/.test(data);}
+    async function readLogo(file){
+      if(!/^(image\/(png|jpeg|webp|svg\+xml))$/.test(file.type)||file.size>5*1024*1024)throw Error('Escolha PNG, JPG, WebP ou SVG de até 5 MB.');
+      const url=URL.createObjectURL(file);
+      try{
+        const img=new Image(); await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(Error('Imagem inválida.'));img.src=url;});
+        if(!img.naturalWidth||!img.naturalHeight)throw Error('Imagem sem dimensões válidas.');
+        const scale=Math.min(1,768/Math.max(img.naturalWidth,img.naturalHeight));
+        const c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.naturalWidth*scale));c.height=Math.max(1,Math.round(img.naturalHeight*scale));c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+        const data=c.toDataURL('image/png'); if(!validLogo(data))throw Error('Logo muito complexa. Reduza o tamanho do arquivo.');return data;
+      }finally{URL.revokeObjectURL(url);}
+    }
+    function symbolMarkup(p){
+      switch(p.symbol){
+        case 'Logo própria': return validLogo(p.customLogo)?`<image href="${p.customLogo}" x="-40" y="-40" width="80" height="80" preserveAspectRatio="xMidYMid meet"/>`:'';
+        case 'New Era': return '<path d="M-18 28V0a18 18 0 0 1 36 0v28H8V4a8 8 0 0 0-16 0v24Z" fill="currentColor"/>';
+        case 'Forward': return '<path d="M-22-22V22H8L24 4 10-22H0L12-4 0 10H-8V-22Z" fill="currentColor"/>';
+        case 'Epoch': return '<path d="M-24-24H16V-10H-8C-11-10-14-7-14-4V0H8V12H-14V24H-24Z" fill="currentColor"/><path d="M-4-24H18L4-10H-10Z" fill="currentColor" opacity=".84"/>';
+        case 'Horizon': return '<path d="M-26 26V4a26 26 0 0 1 52 0v22h-6V4a20 20 0 0 0-40 0v22h-6V6a14 14 0 0 1 28 0v20h-6V8a8 8 0 0 0-16 0v18Z" fill="currentColor"/>';
+        case 'Assembly': return '<path d="M-26-24H-2V-2H-26ZM2-24H26V-2H2ZM2 2H26V26H2ZM-26 2H-2V26H-26Z" fill="currentColor"/>';
+        case 'Origin': return '<circle cx="0" cy="0" r="26" fill="currentColor"/><path d="M-4-26V26M-26-4H26" stroke="#fff" stroke-width="8" stroke-linecap="square"/><circle cx="0" cy="0" r="5" fill="#fff"/>';
+        case 'Archive': return '<path d="M-24-24H-12V24H-24ZM-8-24H4V24H-8ZM10-24H24L16 24H10Z" fill="currentColor"/>';
+        case 'Portal': return '<path d="M-24 26V2a24 24 0 0 1 48 0v24H14V2a14 14 0 0 0-28 0v24Z" fill="currentColor"/>';
+        case 'Prism': return '<path d="M0-26A26 26 0 1 1-18.4-18.4L0 0Z" fill="currentColor"/><path d="M0-26V0H26" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="square"/>';
+        case 'Foundation': return '<path d="M-24-24H-10V24H-24ZM-4-24H10V-10H-4ZM10-10H24V4H10ZM-4 4H24V18H-4Z" fill="currentColor"/>';
+        case 'Asterisco': return '<path d="M0-28V28M-24-14 24 14M-24 14 24-14M-28 0H28" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path d="M-18-24 18 24M-18 24 18-24" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" opacity=".95"/>';
+        case 'Beacon': return '<path d="M0-28 16 0 0 28-16 0Z" fill="currentColor" opacity=".82"/><circle cx="0" cy="0" r="8" fill="#fff"/>';
+        case 'Axis': return '<path d="M-24 0H24M0-24V24" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><circle cx="0" cy="0" r="8" fill="currentColor"/>';
+        case 'Frame': return '<path d="M-24-24H24V24H-24Z M-10-10H10V10H-10Z" fill="currentColor" fill-rule="evenodd"/>';
+        case 'Círculo': return '<circle cx="0" cy="0" r="34" fill="currentColor"/>';
+        case 'Órbita': return '<circle cx="0" cy="0" r="28" fill="none" stroke="currentColor" stroke-width="8"/><ellipse cx="0" cy="0" rx="45" ry="20" fill="none" stroke="currentColor" stroke-width="6" transform="rotate(-20)"/>';
+        case 'Estrela': return '<path d="M0-36 10-12 36-12 16 4 22 28 0 14 -22 28 -16 4 -36-12 -10-12Z" fill="currentColor"/>';
+        case 'Losango': return '<path d="M0-40 34 0 0 40 -34 0Z" fill="currentColor"/>';
+        case 'Arco': return '<path d="M-42 20a42 42 0 0 1 84 0" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/>';
+        case 'Seta': return '<path d="M-36 0H20M6-14 20 0 6 14" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>';
+        case 'Cruz': return '<path d="M-30 0H30M0-30V30" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/>';
+        case 'Quadrado': return '<rect x="-32" y="-32" width="64" height="64" rx="8" fill="currentColor"/>';
+        default: return '';
+      }
+    }
+
+    function patternMarkup(type){
+      switch(type){
+        case 'Arcos retro-modernistas':
+          return '<path d="M0 32V18a14 14 0 0 1 14-14h18M16 32V20a4 4 0 0 1 4-4h12" fill="none" stroke="currentColor" stroke-width="2"/>';
+        case 'Linhas diagonais':
+          return '<path d="M-8 8L8 -8M0 32L32 0M24 40L40 24" stroke="currentColor" stroke-width="2" fill="none"/>';
+        case 'Grid modernista':
+          return '<path d="M0 0H32V32H0ZM10.66 0V32M21.33 0V32M0 10.66H32M0 21.33H32" stroke="currentColor" stroke-width="1.2" fill="none"/>';
+        case 'Retícula de pontos':
+          return Array.from({length:9},(_,i)=>`<circle cx="${6+(i%3)*10}" cy="${6+Math.floor(i/3)*10}" r="1.9" fill="currentColor"/>`).join('');
+        case 'Blocos modulares':
+          return '<rect x="0" y="0" width="16" height="16" fill="currentColor" opacity=".8"/><rect x="16" y="16" width="16" height="16" fill="currentColor" opacity=".5"/>';
+        case 'Horizonte':
+          return '<path d="M0 20H32M0 24H24M0 28H18" stroke="currentColor" stroke-width="2" fill="none"/>';
+        case 'Círculos concêntricos':
+          return '<circle cx="16" cy="16" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16" cy="16" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="1.8"/>';
+        case 'Granulação':
+          return Array.from({length:30},(_,i)=>`<circle cx="${(i*17+3)%32}" cy="${(i*i*7+11)%32}" r="${0.35+(i%3)*0.28}" fill="currentColor"/>`).join('');
+        case 'Listras verticais':
+          return '<path d="M4 0V32M12 0V32M20 0V32M28 0V32" stroke="currentColor" stroke-width="2"/>';
+        case 'Quadriculado':
+          return '<path d="M0 0H32V32H0ZM0 16H32M16 0V32" stroke="currentColor" stroke-width="1.5" fill="none"/>';
+        case 'Matriz angular':
+          return '<path d="M0 0H16V16H0ZM16 16H32V32H16ZM16 0H32V8H16ZM0 24H8V32H0" fill="currentColor" opacity=".85"/>';
+        case 'Ritmo escalonado':
+          return '<path d="M0 28H8V20H16V12H24V4H32" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="square"/>';
+        case 'Ondas modulares':
+          return '<path d="M0 18C4 10 12 10 16 18S28 26 32 18M0 30C4 22 12 22 16 30S28 38 32 30" stroke="currentColor" stroke-width="2" fill="none"/>';
+        default:
+          return '';
+      }
+    }
+
+    let artCounter=0;
+    function artwork(p, opts={}){
+      const W=opts.width||1000,H=opts.height||560, id='pat'+(++artCounter);
+      const bg=p.colors[p.bg],fg=p.colors[p.fg],ac=p.colors[p.accent];
+      const pattern=patternMarkup(p.pattern), term=termSymbol(p.termination), vertical=p.lockup==='Vertical';
+      const parts=[[p.primaryName,p.size,p.weight,fg],[term,p.size,p.weight,p.colors[p.terminationColor]],[p.secondaryName,p.size*p.secondaryScale/100,p.secondaryWeight,p.colors[p.secondaryColor]]];
+      const widths=parts.map(([v,z,w])=>Math.max(0,measureTextWidth(v,p.font,w,z,p.tracking)+(v?p.tracking:0)));
+      const stretch=p.width/100, total=widths.reduce((a,b)=>a+b,0)*stretch;
+      const sym=symbolMarkup(p), S=sym?p.symbolSize:0, gap=S?S*.25:0;
+      const above=vertical||p.placement==='Acima';
+      const blockW=vertical?Math.max(widths[0]+widths[1],widths[2])*stretch:total;
+      const side=(!above&&S)?S+gap:0, logoW=blockW+side;
+      const supportW=Math.max(measureTextWidth(p.signature,p.support,400,17,3),measureTextWidth(p.slogan,p.support,400,20,0));
+      const contentW=Math.max(logoW,supportW,1), top=p.size+(above?S+gap:0), second=vertical&&p.secondaryName?p.size*p.secondaryScale/100:0, bottom=second+(p.signature?48:0)+(p.slogan?38:0);
+      const safe=Math.min(W,H)*p.safe/100, margin=Math.max(safe,p.margin), avail=Math.max(1,W-2*margin), usableH=Math.max(1,H-2*safe);
+      const scale=Math.min(p.scale/100,avail/contentW,usableH/(top+bottom));
+      const anchor=p.align==='left'?-W/2+margin+contentW*scale/2:p.align==='right'?W/2-margin-contentW*scale/2:0;
+      const origin=-logoW/2+(!above&&p.placement==='Esquerda'?side:0);
+      let x=0;const text=parts.map(([v,z,w,c],i)=>{let tx=x,ty=0;if(vertical&&i===2){tx=(blockW/stretch-widths[2])/2;ty=second;}else if(vertical){tx+=(blockW/stretch-widths[0]-widths[1])/2;}x+=widths[i];return `<text x="${tx}" y="${ty}" font-family="${esc(p.font)}, sans-serif" font-size="${z}" font-weight="${w}" letter-spacing="${p.tracking}" fill="${c}">${esc(v)}</text>`}).join('');
+      const sx=above?0:p.placement==='Esquerda'?-logoW/2+S/2:logoW/2-S/2,sy=above?-p.size-S/2-gap:-p.size*.35;
+      const guide=opts.preview&&p.guides==='Mostrar'?`<rect x="${safe}" y="${safe}" width="${W-2*safe}" height="${H-2*safe}" fill="none" stroke="${fg}" stroke-dasharray="8 6" opacity=".65"/>`:'';
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><defs><pattern id="${id}" width="32" height="32" patternUnits="userSpaceOnUse" color="${ac}">${pattern}</pattern></defs><rect width="${W}" height="${H}" fill="${bg}"/>${pattern?`<rect width="${W}" height="${H}" fill="url(#${id})" opacity="${p.opacity/100}"/>`:''}<g transform="translate(${W/2+anchor+p.x} ${H/2+(top-bottom)*scale/2+p.y}) scale(${scale})">${sym?`<g transform="translate(${sx} ${sy}) rotate(${p.rotation}) scale(${S/80})" color="${ac}">${sym}</g>`:''}<g transform="translate(${origin} 0) scale(${stretch} 1)">${text}</g><text x="0" y="${second+48}" text-anchor="middle" font-family="${esc(p.support)}, sans-serif" font-size="17" letter-spacing="3" fill="${fg}">${esc(p.signature)}</text><text x="0" y="${second+(p.signature?86:38)}" text-anchor="middle" font-family="${esc(p.support)}, sans-serif" font-size="20" fill="${fg}">${esc(p.slogan)}</text></g>${guide}</svg>`;
+    }
+
+    function swatches(p){
+      return p.colors.map((c,i)=>`<div class="swatch"><div style="background:${c}"></div><span>${roles[i]}<br>${c.toUpperCase()}</span></div>`).join('');
+    }
+
+    function iconMonogram(p){
+      const left = (p.primaryName || '?').trim().charAt(0).toUpperCase() || '?';
+      const right = (p.secondaryName || '').trim().charAt(0).toUpperCase();
+      return right ? `${left}${right}` : left;
+    }
+
+    const formats={brand:['Marca horizontal',2000,1120],square:['Marca quadrada',1080,1080],notion:['Capa Notion',1500,600],notionIcon:['Ícone Notion',280,280],favicon:['Favicon',64,64],xs:['XS · Ícone',32,32],sm:['SM · Compacta',320,320],md:['MD · Wordmark',800,320],lg:['LG · Completa',1600,896]};
+    function formatSVG(type,p,preview=false){
+      const [label,W,H]=formats[type];
+      if(['favicon','notionIcon','xs','sm'].includes(type)){
+        const bg=p.colors[p.bg],fg=p.colors[p.fg],ac=p.colors[p.accent], text=(p.iconText||iconMonogram(p)).slice(0,12), r=p.radius/100*320;
+        const z=Math.min(112,250/Math.max(1,measureTextWidth(text,p.font,p.weight,1,0)));
+        const sym=p.iconMode==='Símbolo' && p.symbol!=='Nenhum' && symbolMarkup(p);
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="${W}" height="${H}"><defs></defs><rect width="320" height="320" rx="${r}" fill="${bg}"/>${sym?`<g transform="translate(160 160) scale(2.5) rotate(${p.rotation})" color="${ac}">${sym}</g>`:`<text x="160" y="160" dominant-baseline="central" text-anchor="middle" font-family="${esc(p.font)}, sans-serif" font-size="${z}" font-weight="${p.weight}" fill="${fg}">${esc(text)}</text>`}</svg>`;
+      }
+      const q={...p}; if(type==='md'){q.signature='';q.slogan='';} if(type==='notion')q.lockup='Horizontal';
+      const w=1000,h=1000*H/W;
+      return artwork(q,{width:w,height:h,preview}).replace(`width="${w}" height="${h}"`,`width="${W}" height="${H}"`);
+    }
+    function assetMarkup(type,p,buttons=true){const [label,W,H]=formats[type];return `<div class="asset">${formatSVG(type,p,true)}<div class="meta"><div class="assetTitle">${label}</div><small>${W} × ${H} px</small>${buttons?`<div class="actions" style="margin-top:8px"><button onclick="exportFormat('${type}','png')">PNG</button><button onclick="exportFormat('${type}','svg')">SVG</button></div>`:''}</div></div>`;}
+
+    function render(){
+      $('art').innerHTML = artwork(s,{preview:true});
+      $('palette').innerHTML = swatches(s);
+      $('mockups').innerHTML = [false,true].map(d=>{
+        const background = s.colors[d ? 5 : 4];
+        const foreground = s.colors[d ? 4 : 5];
+        const accent = s.colors[2];
+        return `
+          <div class="mock" style="background:${background};color:${foreground};font-family:'${s.support}',sans-serif">
+            <nav>
+              <strong style="font-family:'${s.font}',sans-serif;font-weight:${s.weight}">${esc(s.primaryName)}<span style="color:${s.colors[s.terminationColor]}">${esc(termSymbol(s.termination))}</span><span style="color:${s.colors[s.secondaryColor]}">${esc(s.secondaryName)}</span></strong>
+              <span>Menu ☰</span>
+            </nav>
+            <h2 style="font-family:'${s.font}',sans-serif;font-weight:${s.weight}">${esc(s.slogan)}</h2>
+            <p>${esc(s.signature)} · Explore uma nova perspectiva.</p>
+            <button style="background:${accent};color:${contrast(accent)}">Conheça a marca ↗</button>
+            <p><small style="color:inherit;opacity:.7">${d?'Modo escuro':'Modo claro'}</small></p>
+          </div>`;
+      }).join('');
+
+      $('assetPreviews').innerHTML = Object.keys(formats).map(type=>assetMarkup(type,s)).join('');
+
+      $('proposals').innerHTML = s.proposals.length
+        ? s.proposals.map((p,i)=>`<div class="proposal">${artwork(p)}<div class="actions"><strong>${esc(p.label)}</strong><button onclick="restore(${i})">Aplicar</button><button onclick="removeProposal(${i})">Excluir</button></div></div>`).join('')
+        : '<p class="muted">Guarde propostas para comparar lado a lado.</p>';
+
+      $('guidecontent').innerHTML = `
+        <small>MANUAL DE IDENTIDADE VISUAL / ${esc(s.project)}</small>
+        <h1 style="font-family:'${s.font}',sans-serif">${esc(s.primaryName)}<span style="color:${s.colors[s.terminationColor]}">${esc(termSymbol(s.termination))}</span><span style="color:${s.colors[s.secondaryColor]}">${esc(s.secondaryName)}</span></h1>
+        <p>${esc(s.slogan)}</p>
+        ${artwork(s)}
+        <h2>01. Paleta cromática</h2>
+        <div class="swatches">${swatches(s)}</div>
+        <h2>02. Tipografia</h2>
+        <p style="font-family:'${s.font}',sans-serif;font-size:36px;font-weight:${s.weight}">Aa Bb Cc 123</p>
+        <p>${esc(s.font)} · peso ${s.weight} · tracking ${s.tracking} · largura ${s.width}%</p>
+        <p style="font-family:'${s.support}',sans-serif;font-size:24px">Aa Bb Cc 123</p>
+        <p>${esc(s.support)} · fonte de apoio</p>
+        <h2>03. Sistema gráfico</h2>
+        <p>Símbolo: ${esc(s.symbol)} · Elemento gráfico: ${esc(s.pattern)} · Margem: ${s.margin} · Terminação: ${esc(s.termination)}</p>
+        <h2>04. Formatos de aplicação</h2>
+        <div class="cards">${['brand','square','notion','notionIcon','favicon'].map(type=>assetMarkup(type,s,false)).join('')}</div>
+        <h2>05. Interfaces</h2>
+        <div class="previewgrid">${$('mockups').innerHTML}</div>
+      `;
+      checkFont();
+    }
+
+    let fontToken = 0;
+    async function checkFont(){
+      const t = ++fontToken;
+      try{
+        const result = await Promise.all([
+          document.fonts.load(`${s.weight} 32px "${s.font}"`),
+          document.fonts.load(`${s.secondaryWeight} 32px "${s.font}"`),
+          document.fonts.load(`400 24px "${s.support}"`)
+        ]);
+        if(t === fontToken){
+          $('fontstatus').textContent = result.every(a=>a.length && a.every(f=>f.status==='loaded'))
+            ? 'Google Fonts carregadas: ' + s.font + ' / ' + s.support
+            : 'Fonte indisponível: usando alternativa local. Verifique a internet.';
+        }
+      }catch{
+        if(t === fontToken) $('fontstatus').textContent = 'Não foi possível carregar Google Fonts. Verifique a internet.';
+      }
+    }
+
+    function restore(i){
+      const p = clone(s.proposals[i]);
+      const keep = s.proposals;
+      const id = s.id;
+      delete p.label;
+      s = {...p,id,proposals:keep};
+      controls();
+      render();
+      notify('Proposta aplicada.');
+    }
+
+    function removeProposal(i){
+      s.proposals.splice(i,1);
+      render();
+    }
+
+    function snapshot(){
+      const p = clone(s);
+      delete p.proposals;
+      p.label = 'Proposta ' + (s.proposals.length + 1);
+      s.proposals.push(p);
+      render();
+      notify('Proposta guardada. Salve o projeto para manter as alterações.');
+    }
+
+    function list(){
+      $('projects').innerHTML = '<option value="">Projetos locais…</option>' + Object.values(saved).map(p=>`<option value="${esc(p.id)}" ${p.id===s.id?'selected':''}>${esc(p.project)}</option>`).join('');
+    }
+
+    function persist(){
+      try{
+        localStorage.setItem('brandstudio.v3', JSON.stringify(saved));
+        return true;
+      }catch{
+        notify('Armazenamento indisponível. Exporte JSON para preservar o projeto.');
+        return false;
+      }
+    }
+
+    $('save').onclick = ()=>{
+      saved[s.id] = clone(s);
+      if(persist()) notify('Projeto salvo neste navegador.');
+      list();
+    };
+
+    $('projects').onchange = e => {
+      if(saved[e.target.value]){
+        s = clone(saved[e.target.value]);
+        controls();
+        render();
+        notify('Projeto aberto.');
+      }
+    };
+
+    $('new').onclick = ()=>{
+      if(!confirm('Criar novo projeto? Alterações não salvas podem ser perdidas.')) return;
+      s = defaults();
+      s.project = 'Nova marca';
+      s.primaryName = 'marca';
+      s.secondaryName = 'studio';
+      controls();
+      list();
+      render();
+    };
+
+    $('delete').onclick = ()=>{
+      const id = $('projects').value;
+      if(id && confirm('Excluir projeto salvo?')){
+        delete saved[id];
+        persist();
+        list();
+        notify('Projeto excluído.');
+      }
+    };
+
+    function download(blob,name){
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = name;
+      a.click();
+      setTimeout(()=>URL.revokeObjectURL(url),1000);
+    }
+
+    const filename = () => s.project.replace(/[^\p{L}\p{N}_-]+/gu,'-') || 'marca';
+
+    $('json').onclick = ()=> download(new Blob([JSON.stringify(s,null,2)],{type:'application/json'}), filename()+'.json');
+    $('import').onclick = ()=> $('file').click();
+
+    function sanitizeProject(p){
+      const d = defaults();
+      for(const k of Object.keys(d)){
+        if(k === 'proposals' || k === 'id') continue;
+        if(typeof p[k] === typeof d[k]) d[k] = p[k];
+      }
+      d.colors = Array.isArray(p.colors) && p.colors.length===6 && p.colors.every(c=>/^#[0-9a-f]{6}$/i.test(c)) ? p.colors : d.colors;
+      if(typeof p.name === 'string' && !('primaryName' in p)) {d.primaryName = p.name.replace(/[.:/+*]$/,''); d.secondaryName=''; d.terminationColor=d.fg;}
+      if(typeof p.name === 'string' && !('termination' in p)) {
+        const last = p.name.slice(-1);
+        d.termination = ({'.':'Ponto final (.)',':':'Dois-pontos (:)','/':'Barra (/)','+':'Mais (+)','*':'Asterisco (*)'})[last] || 'Nenhuma';
+      }
+      if(!fonts.includes(d.font)) d.font = 'Syne';
+      if(!fonts.includes(d.support)) d.support = 'Sora';
+      ['bg','fg','accent','secondaryColor','terminationColor'].forEach(k=>{
+        if(!Number.isInteger(d[k]) || d[k] < 0 || d[k] > 5) d[k] = defaults()[k];
+      });
+      if(!terminationOptions.includes(d.termination)) d.termination = 'Nenhuma';
+      d.pattern=({'Pontos':'Retícula de pontos','Grade':'Grid modernista','Linhas':'Linhas diagonais','Arcos':'Arcos retro-modernistas','Granulado':'Granulação'})[d.pattern]||d.pattern;
+      for(const [,fs] of fields) for(const [k,,type,min,max] of fs){if(type==='range') d[k]=Number.isFinite(d[k])?Math.max(min,Math.min(max,d[k])):defaults()[k]; else if(Array.isArray(type)&&!['bg','fg','accent','secondaryColor','terminationColor'].includes(k)&&!type.includes(d[k]))d[k]=defaults()[k];}
+      if(!patternOptions.includes(d.pattern)) d.pattern = 'Nenhum';
+      if(!validLogo(d.customLogo)){d.customLogo='';d.customLogoName='';}
+      if(!symbolOptions.includes(d.symbol)&&!(d.symbol==='Logo própria'&&d.customLogo))d.symbol='Nenhum';
+      return d;
+    }
+
+    $('file').onchange = async e => {
+      try{
+        const o = JSON.parse(await e.target.files[0].text());
+        if(!o||typeof o!=='object'||(typeof o.name!=='string'&&typeof o.primaryName!=='string'))throw Error('Invalid');
+        s = sanitizeProject(o);
+        s.proposals = Array.isArray(o.proposals) ? o.proposals.filter(p=>p && typeof p === 'object').map((p,i)=>({
+          ...sanitizeProject(p),
+          label: String(p.label || `Proposta ${i+1}`)
+        })) : [];
+        controls();
+        list();
+        render();
+        notify('Projeto importado.');
+      }catch{
+        notify('JSON inválido ou incompatível.');
+      }
+      e.target.value = '';
+    };
+
+    async function embeddedSVG(type,p){
+      await document.fonts.ready;
+      const svg = formatSVG(type,p);
+      const families = [...new Set([p.font, p.support])];
+      let css = '';
+      for(const f of families){
+        let weights = [...(f === p.font ? [String(p.weight), String(p.secondaryWeight)] : []), ...(f===p.support?['400']:[])];
+        weights = [...new Set(weights)].sort((a,b)=>Number(a)-Number(b)).join(';');
+        try{
+          const r = await fetch('https://fonts.googleapis.com/css2?family=' + encodeURIComponent(f).replace(/%20/g,'+') + (f==='Archivo Black'?'':':wght@' + weights) + '&display=swap');
+          if(!r.ok) throw Error();
+          let txt = await r.text();
+          const urls = [...new Set([...txt.matchAll(/url\((https:[^)]+)\)/g)].map(m=>m[1]))];
+          for(const u of urls){
+            const res = await fetch(u);
+            if(!res.ok) throw Error();
+            const data = await new Promise((ok,no)=>{
+              const fr = new FileReader();
+              fr.onload = ()=>ok(fr.result);
+              fr.onerror = no;
+              res.blob().then(b=>fr.readAsDataURL(b),no);
+            });
+            txt = txt.split(u).join(data);
+          }
+          css += txt;
+        }catch{
+          throw Error('Não foi possível incorporar ' + f + '. Verifique a conexão ou escolha um peso suportado.');
+        }
+      }
+      return svg.replace('<defs>','<defs><style>' + css.replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</style>');
+    }
+
+    async function exportFormat(type,ext){
+      let u; const p=clone(s), name=filename()+'-'+type; const [,W,H]=formats[type];
+      try{notify('Preparando exportação…');let svg;
+        try{svg=await embeddedSVG(type,p);}catch(e){if(!confirm(e.message+' Exportar mesmo assim com fonte alternativa?')){notify('Exportação cancelada.');return;}svg=formatSVG(type,p);}
+        if(ext==='svg'){download(new Blob([svg],{type:'image/svg+xml'}),name+'.svg');notify('SVG exportado.');return;}
+        u=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));const img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=u;});const c=document.createElement('canvas');c.width=W;c.height=H;c.getContext('2d').drawImage(img,0,0,W,H);const blob=await new Promise(ok=>c.toBlob(ok,'image/png'));if(!blob)throw Error('PNG indisponível.');download(blob,name+'.png');notify(`PNG exportado: ${W} × ${H}.`);
+      }catch(e){notify(e.message||'Falha na exportação.');}finally{if(u)URL.revokeObjectURL(u);}
+    }
+    $('svg').onclick=()=>exportFormat('brand','svg');$('png').onclick=()=>exportFormat('brand','png');
+
+    $('snapshot').onclick = $('snapshot2').onclick = snapshot;
+    $('pdf').onclick = ()=> window.print();
+
+    $('tabs').onclick = e => {
+      if(!e.target.dataset.tab) return;
+      const tab = e.target.dataset.tab;
+      document.querySelectorAll('.view').forEach(v=>v.classList.toggle('hide', v.id !== tab));
+      document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('active', b.dataset.tab === tab));
+    };
+
+    try{ for(const key of (localStorage.getItem('brandstudio.v3')!==null?['brandstudio.v3']:['brandstudio.v1','brandstudio.v2'])) { const old=JSON.parse(localStorage.getItem(key)||'{}'); for(const [id,p] of Object.entries(old)) { if(!p || typeof p!=='object') continue; saved[id]={...sanitizeProject(p),id,proposals:Array.isArray(p.proposals)?p.proposals.map((q,i)=>({...sanitizeProject(q),label:String(q.label||`Proposta ${i+1}`)})):[]}; } } localStorage.setItem('brandstudio.v3',JSON.stringify(saved)); } catch {}
+    controls();
+    list();
+    render();
+    document.fonts.ready.then(()=>render());
+  </script>
+</body>
+</html>
