@@ -9,21 +9,22 @@
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&family=Sora:wght@100..800&family=Space+Grotesk:wght@300..700&family=Unbounded:wght@200..900&family=Archivo+Black&family=Manrope:wght@200..800&family=Outfit:wght@100..900&family=Urbanist:wght@100..900&family=DM+Sans:wght@100..1000&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     *{box-sizing:border-box}
-    :root{--ui-bg:#241C23;--ui-panel:#531D34;--ui-panel-alt:#3A1A2D;--ui-border:#7E566A;--ui-text:#F8F3F3;--ui-muted:#D7BEC5;--ui-accent:#D64D5E;--ui-accent-2:#DAA76C;--ui-soft:#F8F3F3;}body{margin:0;background:var(--ui-bg);color:var(--ui-text);font:14px 'DM Sans',Arial,sans-serif}
+    :root{color-scheme:light;--ui-bg:#F5F1E8;--ui-panel:#FFFCF5;--ui-panel-alt:#EDE8DE;--ui-border:#B9B2A6;--ui-text:#171614;--ui-muted:#625D54;--ui-accent:#171614;--ui-accent-2:#504B43;--ui-soft:#F5F1E8;--ui-selected:#DDD6C9}
+    :root[data-theme="dark"]{color-scheme:dark;--ui-bg:#141311;--ui-panel:#1E1C19;--ui-panel-alt:#292622;--ui-border:#625C52;--ui-text:#F5F1E8;--ui-muted:#BDB5A7;--ui-accent:#F5F1E8;--ui-accent-2:#D5CDBE;--ui-soft:#141311;--ui-selected:#39352E}body{margin:0;background:var(--ui-bg);color:var(--ui-text);font:14px 'DM Sans',Arial,sans-serif}
     button,input,select,textarea{font:inherit}
     button,select,input{border:1px solid var(--ui-border);background:var(--ui-panel-alt);color:inherit;border-radius:8px;padding:9px}
     button{cursor:pointer}
     button:hover{border-color:var(--ui-accent-2)}
     button.primary{background:var(--ui-accent);color:var(--ui-soft);border:0;font-weight:700}
-    header{display:flex;align-items:center;justify-content:space-between;padding:19px 25px;border-bottom:1px solid var(--ui-border);gap:12px;flex-wrap:wrap;background:linear-gradient(180deg,#5A223C 0%, #4A1E35 100%)}
+    header{display:flex;align-items:center;justify-content:space-between;padding:19px 25px;border-bottom:1px solid var(--ui-border);gap:12px;flex-wrap:wrap;background:var(--ui-panel)}
     header strong{font:800 24px Syne,sans-serif}
     small,.muted{color:var(--ui-muted)}
     header .actions,.actions{display:flex;gap:7px;flex-wrap:wrap}
     main{display:grid;grid-template-columns:330px minmax(0,1fr);min-height:90vh}
-    aside{padding:15px;border-right:1px solid var(--ui-border);max-height:calc(100vh - 82px);overflow:auto;background:#311623}
-    details{border-bottom:1px solid rgba(248,243,243,.12);padding:12px 0}
+    aside{padding:15px;border-right:1px solid var(--ui-border);max-height:calc(100vh - 82px);overflow:auto;background:var(--ui-panel)}
+    details{border-bottom:1px solid var(--ui-border);padding:12px 0}
     summary{cursor:pointer;font-weight:700;margin-bottom:12px}
-    label{display:block;margin:9px 0 4px;font-size:12px;color:#E7D5DA}
+    label{display:block;margin:9px 0 4px;font-size:12px;color:var(--ui-muted)}
     input:not([type=color]),select{width:100%}
     input[type=range]{padding:0;accent-color:var(--ui-accent)}
     input[type=color]{width:100%;height:38px;padding:3px}
@@ -31,12 +32,12 @@
     .threecol{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
     .workspace{padding:24px;min-width:0}
     .tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px}
-    .tabs button.active{background:var(--ui-soft);color:#531D34}
+    .tabs button.active{background:var(--ui-accent);color:var(--ui-soft)}
     .canvas{border-radius:12px;overflow:hidden;background:#f5f4f1;min-height:340px;display:grid;place-items:center}
     .canvas svg,.proposal svg,.asset svg{width:100%;height:auto;display:block}
     .sectionTitle{font:700 20px Syne,sans-serif;margin:22px 0 12px}
     .swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
-    .swatch{border:1px solid #414248;border-radius:8px;overflow:hidden}
+    .swatch{border:1px solid var(--ui-border);border-radius:8px;overflow:hidden}
     .swatch div{height:76px}
     .swatch span{display:block;padding:9px;font-size:12px}
     .previewgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -46,11 +47,11 @@
     .mock nav{display:flex;justify-content:space-between;gap:8px}
     .mock p{max-width:360px}
     .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-    .proposal,.asset{border:1px solid var(--ui-border);border-radius:10px;overflow:hidden;background:#311623}
+    .proposal,.asset{border:1px solid var(--ui-border);border-radius:10px;overflow:hidden;background:var(--ui-panel)}
     .proposal .actions,.asset .meta{padding:10px}
     .guide{background:white;color:#202124;padding:30px;border-radius:10px}
     .guide .swatches{color:#222}
-    .guide h1{font-size:36px}.guide svg{max-width:100%;height:auto}.guide .asset{background:#fff;color:#222}.guide .asset small{color:#555}.asset svg{max-height:300px;background:#25262c;object-fit:contain}
+    .guide h1{font-size:36px}.guide svg{max-width:100%;height:auto}.guide .asset{background:#fff;color:#222}.guide .asset small{color:#555}.asset svg{max-height:300px;background:var(--ui-panel-alt);object-fit:contain}
     .hide{display:none!important}
     #notice{min-height:18px;font-size:12px;color:var(--ui-accent-2);margin-top:8px}
     .stack{display:grid;gap:12px}
@@ -62,20 +63,22 @@
     .symbolCard,.patternCard{border:1px solid var(--ui-border);background:var(--ui-panel-alt);color:inherit;border-radius:10px;padding:8px;cursor:pointer;transition:.15s ease all;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:104px;text-align:center}
     .patternCard{min-height:86px}
     .symbolCard:hover,.patternCard:hover{border-color:var(--ui-accent-2);transform:translateY(-1px)}
-    .symbolCard.active,.patternCard.active{border-color:var(--ui-accent);box-shadow:0 0 0 1px var(--ui-accent) inset;background:#5c2238}
+    .symbolCard.active,.patternCard.active{border-color:var(--ui-accent);box-shadow:0 0 0 1px var(--ui-accent) inset;background:var(--ui-selected)}
     .symbolCard svg,.patternCard svg{width:100%;height:54px;display:block}
     .symbolCard span,.patternCard span{font-size:12px;line-height:1.2}
     @media(max-width:900px){main{grid-template-columns:1fr}aside{max-height:none;border-right:0}.workspace{padding:12px}.previewgrid{grid-template-columns:1fr}}
     @media print{header,aside,.tabs,#notice,.noprint{display:none!important}main{display:block}.workspace{padding:0}body{background:white}.guide{display:block!important;padding:0}.view:not(#guide){display:none!important}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+  .symbolCard:focus-visible,.patternCard:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ui-accent);outline-offset:2px}.guide button{color:#171614;background:#EDE8DE}.guide small{color:#625D54}.symbolCard svg,.patternCard svg{background:#F5F1E8;border-radius:5px;padding:3px}
   </style>
 </head>
 <body>
   <header>
     <div>
-      <strong>brand<span style="color:#c8f28f">.</span>studio</strong><br>
-      <small>LABORATÓRIO DE IDENTIDADE / 06</small>
+      <strong>brand<span style="color:var(--ui-muted)">.</span>studio</strong><br>
+      <small>LABORATÓRIO DE IDENTIDADE / 07</small>
     </div>
     <div class="actions">
+      <button id="themeToggle" type="button" aria-pressed="false">☾ Modo escuro</button>
       <button id="new">Novo projeto</button>
       <button id="save" class="primary">Salvar projeto</button>
       <button id="import">Importar JSON</button>
@@ -137,6 +140,14 @@
   </main>
 
   <script>
+    (function(){
+      const root=document.documentElement, button=document.getElementById('themeToggle');
+      let mode='light';
+      try{mode=localStorage.getItem('brandstudio.theme')==='dark'?'dark':'light';}catch{}
+      function apply(){root.dataset.theme=mode;button.textContent=mode==='dark'?'☀ Modo claro':'☾ Modo escuro';button.setAttribute('aria-pressed',String(mode==='dark'));}
+      button.addEventListener('click',()=>{mode=mode==='dark'?'light':'dark';apply();try{localStorage.setItem('brandstudio.theme',mode);}catch{}});
+      apply();
+    })();
     const $ = id => document.getElementById(id);
     const fonts = ['Syne','Sora','Space Grotesk','Unbounded','Archivo Black','Manrope','Outfit','Urbanist','DM Sans','IBM Plex Mono'];
     const presetPalettes = {
